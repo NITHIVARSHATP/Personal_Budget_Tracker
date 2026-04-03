@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4 text-primary">
+    <i class="bi bi-person-circle"></i> Account Settings
+  </h2>
+
+  <div class="card shadow-lg p-4 mx-auto" style="max-width: 600px;">
+    <form method="POST" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      <!-- User Form Fields -->
+      {{ user_form.non_field_errors }}
+
+      <div class="mb-3">
+        <label for="{{ user_form.username.id_for_label }}" class="form-label fw-bold">Username</label>
+        {{ user_form.username|add_class:"form-control" }}
+        {{ user_form.username.errors }}
+      </div>
+
+      <div class="mb-3">
+        <label for="{{ user_form.email.id_for_label }}" class="form-label fw-bold">Email</label>
+        {{ user_form.email|add_class:"form-control" }}
+        {{ user_form.email.errors }}
+      </div>
+
+      <!-- Profile Form Fields -->
+      <div class="mb-3">
+        <label for="{{ profile_form.avatar.id_for_label }}" class="form-label fw-bold">Profile Picture</label>
+        {{ profile_form.avatar|add_class:"form-control" }}
+        {% if user.profile.avatar_url %}
+          <div class="mt-3 text-center">
+            <img src="{{ user.profile.avatar_url }}" alt="Current Avatar" class="rounded-circle border shadow" width="120" height="120">
+            <p class="mt-2 small text-muted">Current Profile Picture</p>
+          </div>
+        {% endif %}
+        {{ profile_form.avatar.errors }}
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+          <i class="bi bi-save"></i> Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 700px;
+  }
+  .card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(52, 78, 134, 0.10), 0 2px 8px rgba(52, 78, 134, 0.08);
+    padding: 2.5rem 2rem 2rem 2rem;
+    margin-top: 2rem;
+  }
+  h2 {
+    font-weight: 800;
+    background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+  .form-label {
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.2px;
+  }
+  .form-control {
+    border-radius: 12px;
+    border: 1.5px solid #b6c6e6;
+    padding: 13px;
+    font-size: 1rem;
+    background-color: #f7faff;
+    transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+  }
+  .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.18);
+    background-color: #fff;
+    outline: none;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+    border: none;
+    color: #fff;
+    font-weight: 800;
+    border-radius: 25px;
+    padding: 12px 0;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.10);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background: linear-gradient(90deg, #6366f1 0%, #3b82f6 100%);
+    color: #fff;
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.18);
+  }
+  .rounded-circle {
+    border: 3px solid #3b82f6;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.10);
+    transition: box-shadow 0.3s;
+  }
+  .rounded-circle:hover {
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.18);
+  }
+  .text-muted {
+    color: #6b7280 !important;
+  }
+</style>
+{% endblock %}

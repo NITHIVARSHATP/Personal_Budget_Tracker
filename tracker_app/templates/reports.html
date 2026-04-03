@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="text-center mb-4 fw-bold text-primary">Transactions Report - {{ selected_month }}</h2>
+  <!-- Month Filter -->
+  <form method="get" class="row g-3 justify-content-center mb-4">
+    <div class="col-md-4">
+      <select name="month" class="form-select shadow-sm">
+        {% for month in months %}
+          <option value="{{ month }}" {% if month == selected_month %}selected{% endif %}>
+            {{ month }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100 shadow-sm">Filter</button>
+    </div>
+  </form>
+
+  <!-- Table Section -->
+  <div class="table-responsive animate-fade-in">
+    <table class="table table-bordered table-striped table-hover shadow-sm rounded">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount (₹)</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr class="{% if t.transaction_type == 'Income' %}row-income{% elif t.transaction_type == 'Expense' %}row-expense{% else %}row-other{% endif %}">
+          <td>{{ t.date }}</td>
+          <td>{{ t.category }}</td>
+          <td>₹{{ t.amount }}</td>
+          <td>{{ t.transaction_type }}</td>
+          <td>{{ t.description }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center text-muted">No transactions found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Download Links -->
+  <div class="text-center mt-4">
+    <a href="{% url 'export_report_csv' %}?month={{ selected_month }}" class="btn btn-outline-success me-2">📄 Download CSV</a>
+    <a href="{% url 'export_report_pdf' %}?month={{ selected_month }}" class="btn btn-outline-danger">🧾 Download PDF</a>
+
+  </div>
+</div>
+
+<style>
+  /* Simple fade-in on the table container */
+  .animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Table Styling */
+  body {
+    background: linear-gradient(120deg, #f0f4f8 0%, #d9e2ec 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+  }
+  table {
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(52, 78, 134, 0.10), 0 2px 8px rgba(52, 78, 134, 0.08);
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+  thead th {
+    background: linear-gradient(90deg, #344e86 0%, #5f7fff 100%);
+    color: #fff;
+    border: none;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  tbody tr {
+    transition: background 0.2s, transform 0.2s;
+  }
+  tbody tr:hover {
+    background: rgba(95, 127, 255, 0.08);
+    transform: scale(1.01);
+    box-shadow: 0 2px 12px rgba(52, 78, 134, 0.08);
+  }
+  /* Color-coded rows */
+  .row-income td {
+    background: linear-gradient(90deg, #d4fc79 0%, #96e6a1 100%);
+    color: #226644;
+    font-weight: 600;
+  }
+  .row-expense td {
+    background: linear-gradient(90deg, #f7971e 0%, #ffd200 100%);
+    color: #7a3b00;
+    font-weight: 600;
+  }
+  .row-other td {
+    background: linear-gradient(90deg, #f0f4f8 0%, #d9e2ec 100%);
+    color: #344e86;
+  }
+  .btn-outline-success, .btn-outline-danger {
+    border: none;
+    font-weight: 700;
+    border-radius: 35px;
+    padding: 0.5rem 1.2rem;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.10);
+    transition: background 0.3s, box-shadow 0.3s, color 0.2s;
+  }
+  .btn-outline-success {
+    background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+    color: #fff;
+  }
+  .btn-outline-success:hover {
+    background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(39, 174, 96, 0.18);
+  }
+  .btn-outline-danger {
+    background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+    color: #fff;
+  }
+  .btn-outline-danger:hover {
+    background: linear-gradient(90deg, #c0392b 0%, #e74c3c 100%);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.18);
+  }
+
+</style>
+{% endblock %}
